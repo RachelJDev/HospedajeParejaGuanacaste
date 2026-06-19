@@ -1,0 +1,94 @@
+﻿@model HospedajeParejaGuanacaste.Models.Reservaciones
+
+@{
+    ViewData["Title"] = "Editar reservación";
+
+    var clientes = ViewBag.Clientes as List<HospedajeParejaGuanacaste.Models.Cliente>;
+    var habitaciones = ViewBag.Habitaciones as List<HospedajeParejaGuanacaste.Models.Habitacion>;
+    var estados = ViewBag.Estados as List<string>;
+}
+
+<h1>Editar reservación</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="CodigoReservacion" />
+
+    <div class="mb-3">
+        <label class="form-label">Código de reservación</label>
+        <input value="@Model.CodigoReservacion" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IdentificacionCliente" class="form-label"></label>
+        <select asp-for="IdentificacionCliente" class="form-control">
+            <option value="">Seleccione...</option>
+            @if (clientes != null)
+            {
+                foreach (var cliente in clientes)
+                {
+                    <option value="@cliente.Identificacion">
+                        @cliente.Identificacion - @cliente.Nombre @cliente.PrimerApellido
+                    </option>
+                }
+            }
+        </select>
+        <span asp-validation-for="IdentificacionCliente" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NumeroHabitacion" class="form-label"></label>
+        <select asp-for="NumeroHabitacion" class="form-control">
+            <option value="">Seleccione...</option>
+            @if (habitaciones != null)
+            {
+                foreach (var habitacion in habitaciones)
+                {
+                    <option value="@habitacion.NumeroHabitacion">
+                        Habitación @habitacion.NumeroHabitacion - @habitacion.TipoHabitacion
+                    </option>
+                }
+            }
+        </select>
+        <span asp-validation-for="NumeroHabitacion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaIngreso" class="form-label"></label>
+        <input asp-for="FechaIngreso" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaSalida" class="form-label"></label>
+        <input asp-for="FechaSalida" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="FechaSalida" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CantidadPersonas" class="form-label"></label>
+        <input asp-for="CantidadPersonas" class="form-control" type="number" min="1" max="10" />
+        <span asp-validation-for="CantidadPersonas" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EstadoReservacion" class="form-label"></label>
+        <select asp-for="EstadoReservacion" class="form-control">
+            <option value="">Seleccione...</option>
+            @if (estados != null)
+            {
+                foreach (var estado in estados)
+                {
+                    <option value="@estado">@estado</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="EstadoReservacion" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,82 @@
+﻿@model List<HospedajeParejaGuanacaste.Models.Reservaciones>
+
+@{
+    ViewData["Title"] = "Reservaciones";
+}
+
+<h1>Reservaciones</h1>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-info">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Registrar reservación</a>
+    <a asp-action="Buscar" class="btn btn-secondary">Buscar reservación</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Cliente</th>
+            <th>Habitación</th>
+            <th>Ingreso</th>
+            <th>Salida</th>
+            <th>Personas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="8" class="text-center">
+                    No hay reservaciones registradas.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var reservacion in Model)
+            {
+                <tr>
+                    <td>@reservacion.CodigoReservacion</td>
+                    <td>@reservacion.IdentificacionCliente</td>
+                    <td>@reservacion.NumeroHabitacion</td>
+                    <td>@reservacion.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                    <td>@reservacion.FechaSalida.ToString("dd/MM/yyyy")</td>
+                    <td>@reservacion.CantidadPersonas</td>
+                    <td>@reservacion.EstadoReservacion</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-codigoReservacion="@reservacion.CodigoReservacion"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-codigoReservacion="@reservacion.CodigoReservacion"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-between mt-4">
+    <a asp-controller="Habitaciones" asp-action="Index" class="btn btn-outline-dark">
+        Anterior: Habitaciones
+    </a>
+
+    <a asp-controller="Home" asp-action="Index" class="btn btn-dark">
+        Volver al inicio
+    </a>
+</div>

@@ -1,0 +1,37 @@
+﻿@model HospedajeParejaGuanacaste.Models.Cliente
+
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+
+<h1>Eliminar cliente</h1>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea eliminar este cliente?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Tipo de identificación</th>
+        <td>@Model.TipoIdentificacion</td>
+    </tr>
+    <tr>
+        <th>Identificación</th>
+        <td>@Model.Identificacion</td>
+    </tr>
+    <tr>
+        <th>Nombre completo</th>
+        <td>@Model.Nombre @Model.PrimerApellido @Model.SegundoApellido</td>
+    </tr>
+    <tr>
+        <th>Fecha de nacimiento</th>
+        <td>@Model.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+    </tr>
+</table>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="identificacion" value="@Model.Identificacion" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

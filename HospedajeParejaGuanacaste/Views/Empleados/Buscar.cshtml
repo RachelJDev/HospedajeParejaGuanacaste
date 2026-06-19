@@ -1,0 +1,64 @@
+﻿@model HospedajeParejaGuanacaste.Models.Empleado?
+
+@{
+    ViewData["Title"] = "Buscar empleado";
+}
+
+<h1>Buscar empleado</h1>
+
+<form asp-action="Buscar" method="post" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Identificación</label>
+        <input type="text" name="identificacion" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model != null)
+{
+    <h3>Resultado</h3>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Identificación</th>
+            <td>@Model.Identificacion</td>
+        </tr>
+        <tr>
+            <th>Nombre completo</th>
+            <td>@Model.Nombre @Model.PrimerApellido @Model.SegundoApellido</td>
+        </tr>
+        <tr>
+            <th>Fecha de nacimiento</th>
+            <td>@Model.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <th>Salario mensual</th>
+            <td>₡@Model.SalarioMensual</td>
+        </tr>
+        <tr>
+            <th>Fecha de ingreso</th>
+            <td>@Model.FechaIngreso.ToString("dd/MM/yyyy")</td>
+        </tr>
+        <tr>
+            <th>Categoría</th>
+            <td>@Model.Categoria</td>
+        </tr>
+        <tr>
+            <th>Ubicación</th>
+            <td>@Model.Provincia, @Model.Canton, @Model.Distrito</td>
+        </tr>
+        <tr>
+            <th>Dirección exacta</th>
+            <td>@Model.DireccionExacta</td>
+        </tr>
+    </table>
+}

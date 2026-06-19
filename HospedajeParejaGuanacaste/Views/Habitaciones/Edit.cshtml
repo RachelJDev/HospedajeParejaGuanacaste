@@ -1,0 +1,55 @@
+﻿@model HospedajeParejaGuanacaste.Models.Habitacion
+
+@{
+    ViewData["Title"] = "Editar habitación";
+}
+
+<h1>Editar habitación</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="NumeroHabitacion" />
+
+    <div class="mb-3">
+        <label class="form-label">Número de habitación</label>
+        <input value="@Model.NumeroHabitacion" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoHabitacion" class="form-label"></label>
+        <select asp-for="TipoHabitacion" class="form-control">
+            <option value="">Seleccione...</option>
+            <option value="Start Junior">Start Junior</option>
+            <option value="Start Vista al Mar">Start Vista al Mar</option>
+            <option value="Master Start">Master Start</option>
+        </select>
+        <span asp-validation-for="TipoHabitacion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TarifaPorNoche" class="form-label"></label>
+        <input asp-for="TarifaPorNoche" class="form-control" type="number" min="50" max="800" step="0.01" />
+        <span asp-validation-for="TarifaPorNoche" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TvSatelital" class="form-label"></label>
+        <select asp-for="TvSatelital" class="form-control">
+            <option value="true">Sí</option>
+            <option value="false">No</option>
+        </select>
+        <span asp-validation-for="TvSatelital" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PendientesMantenimiento" class="form-label"></label>
+        <textarea asp-for="PendientesMantenimiento" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="PendientesMantenimiento" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

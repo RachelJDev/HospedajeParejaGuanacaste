@@ -1,0 +1,58 @@
+﻿@model HospedajeParejaGuanacaste.Models.Cliente
+
+@{
+    ViewData["Title"] = "Editar cliente";
+}
+
+<h1>Editar cliente</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Identificacion" />
+
+    <div class="mb-3">
+        <label asp-for="TipoIdentificacion" class="form-label"></label>
+        <select asp-for="TipoIdentificacion" class="form-control">
+            <option value="">Seleccione...</option>
+            <option value="Cedula">Cédula</option>
+            <option value="DIMEX">DIMEX</option>
+            <option value="Pasaporte">Pasaporte</option>
+        </select>
+        <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Identificación</label>
+        <input value="@Model.Identificacion" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PrimerApellido" class="form-label"></label>
+        <input asp-for="PrimerApellido" class="form-control" />
+        <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SegundoApellido" class="form-label"></label>
+        <input asp-for="SegundoApellido" class="form-control" />
+        <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        <input asp-for="FechaNacimiento" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

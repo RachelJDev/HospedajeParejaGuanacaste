@@ -1,0 +1,49 @@
+﻿@model HospedajeParejaGuanacaste.Models.Empleado
+
+@{
+    ViewData["Title"] = "Eliminar empleado";
+}
+
+<h1>Eliminar empleado</h1>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea eliminar este empleado?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Identificación</th>
+        <td>@Model.Identificacion</td>
+    </tr>
+    <tr>
+        <th>Nombre completo</th>
+        <td>@Model.Nombre @Model.PrimerApellido @Model.SegundoApellido</td>
+    </tr>
+    <tr>
+        <th>Categoría</th>
+        <td>@Model.Categoria</td>
+    </tr>
+    <tr>
+        <th>Salario mensual</th>
+        <td>₡@Model.SalarioMensual</td>
+    </tr>
+    <tr>
+        <th>Fecha de ingreso</th>
+        <td>@Model.FechaIngreso.ToString("dd/MM/yyyy")</td>
+    </tr>
+    <tr>
+        <th>Ubicación</th>
+        <td>@Model.Provincia, @Model.Canton, @Model.Distrito</td>
+    </tr>
+    <tr>
+        <th>Dirección exacta</th>
+        <td>@Model.DireccionExacta</td>
+    </tr>
+</table>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="identificacion" value="@Model.Identificacion" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

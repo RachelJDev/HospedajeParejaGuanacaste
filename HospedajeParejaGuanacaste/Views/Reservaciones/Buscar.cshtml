@@ -1,0 +1,57 @@
+﻿@model List<HospedajeParejaGuanacaste.Models.Reservaciones>
+
+@{
+    ViewData["Title"] = "Buscar reservación";
+}
+
+<h1>Buscar reservación</h1>
+
+<form asp-action="Buscar" method="post" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Código de reservación o identificación del cliente</label>
+        <input type="text" name="criterio" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model != null && Model.Count > 0)
+{
+    <h3>Resultados</h3>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Cliente</th>
+                <th>Habitación</th>
+                <th>Ingreso</th>
+                <th>Salida</th>
+                <th>Personas</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservacion in Model)
+            {
+                <tr>
+                    <td>@reservacion.CodigoReservacion</td>
+                    <td>@reservacion.IdentificacionCliente</td>
+                    <td>@reservacion.NumeroHabitacion</td>
+                    <td>@reservacion.FechaIngreso.ToString("dd/MM/yyyy")</td>
+                    <td>@reservacion.FechaSalida.ToString("dd/MM/yyyy")</td>
+                    <td>@reservacion.CantidadPersonas</td>
+                    <td>@reservacion.EstadoReservacion</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

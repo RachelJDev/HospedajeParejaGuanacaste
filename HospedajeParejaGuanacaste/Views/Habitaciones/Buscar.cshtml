@@ -1,0 +1,52 @@
+﻿@model HospedajeParejaGuanacaste.Models.Habitacion?
+
+@{
+    ViewData["Title"] = "Buscar habitación";
+}
+
+<h1>Buscar habitación</h1>
+
+<form asp-action="Buscar" method="post" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Número de habitación</label>
+        <input type="number" name="numeroHabitacion" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model != null)
+{
+    <h3>Resultado</h3>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Número de habitación</th>
+            <td>@Model.NumeroHabitacion</td>
+        </tr>
+        <tr>
+            <th>Tipo</th>
+            <td>@Model.TipoHabitacion</td>
+        </tr>
+        <tr>
+            <th>Tarifa por noche</th>
+            <td>$@Model.TarifaPorNoche</td>
+        </tr>
+        <tr>
+            <th>TV satelital</th>
+            <td>@(Model.TvSatelital ? "Sí" : "No")</td>
+        </tr>
+        <tr>
+            <th>Pendientes de mantenimiento</th>
+            <td>@Model.PendientesMantenimiento</td>
+        </tr>
+    </table>
+}

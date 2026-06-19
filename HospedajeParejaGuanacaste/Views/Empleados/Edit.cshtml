@@ -1,0 +1,185 @@
+﻿@model HospedajeParejaGuanacaste.Models.Empleado
+
+@{
+    ViewData["Title"] = "Editar empleado";
+
+    var categorias = ViewBag.Categorias as List<string>;
+    var cantonesPorProvincia = ViewBag.CantonesPorProvincia as Dictionary<string, List<string>>;
+    var distritosPorCanton = ViewBag.DistritosPorCanton as Dictionary<string, List<string>>;
+}
+
+<h1>Editar empleado</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Identificacion" />
+
+    <div class="mb-3">
+        <label asp-for="TipoIdentificacion" class="form-label"></label>
+        <select asp-for="TipoIdentificacion" class="form-control">
+            <option value="">Seleccione...</option>
+            <option value="Cedula">Cédula</option>
+            <option value="DIMEX">DIMEX</option>
+        </select>
+        <span asp-validation-for="TipoIdentificacion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Identificación</label>
+        <input value="@Model.Identificacion" class="form-control" disabled />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PrimerApellido" class="form-label"></label>
+        <input asp-for="PrimerApellido" class="form-control" />
+        <span asp-validation-for="PrimerApellido" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SegundoApellido" class="form-label"></label>
+        <input asp-for="SegundoApellido" class="form-control" />
+        <span asp-validation-for="SegundoApellido" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        <input asp-for="FechaNacimiento" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SalarioMensual" class="form-label"></label>
+        <input asp-for="SalarioMensual" class="form-control" type="number" min="0" max="5000000" step="0.01" />
+        <span asp-validation-for="SalarioMensual" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FechaIngreso" class="form-label"></label>
+        <input asp-for="FechaIngreso" class="form-control" type="date" asp-format="{0:yyyy-MM-dd}" />
+        <span asp-validation-for="FechaIngreso" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Categoria" class="form-label"></label>
+        <select asp-for="Categoria" class="form-control">
+            <option value="">Seleccione...</option>
+            @if (categorias != null)
+            {
+                foreach (var categoria in categorias)
+                {
+                    <option value="@categoria">@categoria</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="Categoria" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Provincia" class="form-label"></label>
+        <select asp-for="Provincia" id="Provincia" class="form-control">
+            <option value="">Seleccione...</option>
+            @if (cantonesPorProvincia != null)
+            {
+                foreach (var provincia in cantonesPorProvincia.Keys)
+                {
+                    <option value="@provincia">@provincia</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="Provincia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Canton" class="form-label"></label>
+        <select asp-for="Canton" id="Canton" class="form-control" data-actual="@Model.Canton">
+            <option value="">Seleccione...</option>
+        </select>
+        <span asp-validation-for="Canton" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Distrito" class="form-label"></label>
+        <select asp-for="Distrito" id="Distrito" class="form-control" data-actual="@Model.Distrito">
+            <option value="">Seleccione...</option>
+        </select>
+        <span asp-validation-for="Distrito" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DireccionExacta" class="form-label"></label>
+        <textarea asp-for="DireccionExacta" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="DireccionExacta" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const cantonesPorProvincia = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(cantonesPorProvincia));
+        const distritosPorCanton = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(distritosPorCanton));
+
+        const provinciaSelect = document.getElementById("Provincia");
+        const cantonSelect = document.getElementById("Canton");
+        const distritoSelect = document.getElementById("Distrito");
+
+        const cantonActual = cantonSelect.dataset.actual;
+        const distritoActual = distritoSelect.dataset.actual;
+
+        function cargarCantones(provincia, cantonSeleccionado) {
+            cantonSelect.innerHTML = '<option value="">Seleccione...</option>';
+            distritoSelect.innerHTML = '<option value="">Seleccione...</option>';
+
+            if (cantonesPorProvincia[provincia]) {
+                cantonesPorProvincia[provincia].forEach(function (canton) {
+                    const option = document.createElement("option");
+                    option.value = canton;
+                    option.textContent = canton;
+
+                    if (canton === cantonSeleccionado) {
+                        option.selected = true;
+                    }
+
+                    cantonSelect.appendChild(option);
+                });
+            }
+        }
+
+        function cargarDistritos(canton, distritoSeleccionado) {
+            distritoSelect.innerHTML = '<option value="">Seleccione...</option>';
+
+            if (distritosPorCanton[canton]) {
+                distritosPorCanton[canton].forEach(function (distrito) {
+                    const option = document.createElement("option");
+                    option.value = distrito;
+                    option.textContent = distrito;
+
+                    if (distrito === distritoSeleccionado) {
+                        option.selected = true;
+                    }
+
+                    distritoSelect.appendChild(option);
+                });
+            }
+        }
+
+        provinciaSelect.addEventListener("change", function () {
+            cargarCantones(this.value, "");
+        });
+
+        cantonSelect.addEventListener("change", function () {
+            cargarDistritos(this.value, "");
+        });
+
+        cargarCantones(provinciaSelect.value, cantonActual);
+        cargarDistritos(cantonActual, distritoActual);
+    </script>
+} 

@@ -1,0 +1,41 @@
+﻿@model HospedajeParejaGuanacaste.Models.Habitacion
+
+@{
+    ViewData["Title"] = "Eliminar habitación";
+}
+
+<h1>Eliminar habitación</h1>
+
+<div class="alert alert-warning">
+    ¿Está seguro de que desea eliminar esta habitación?
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Número de habitación</th>
+        <td>@Model.NumeroHabitacion</td>
+    </tr>
+    <tr>
+        <th>Tipo</th>
+        <td>@Model.TipoHabitacion</td>
+    </tr>
+    <tr>
+        <th>Tarifa por noche</th>
+        <td>$@Model.TarifaPorNoche</td>
+    </tr>
+    <tr>
+        <th>TV satelital</th>
+        <td>@(Model.TvSatelital ? "Sí" : "No")</td>
+    </tr>
+    <tr>
+        <th>Pendientes de mantenimiento</th>
+        <td>@Model.PendientesMantenimiento</td>
+    </tr>
+</table>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" name="numeroHabitacion" value="@Model.NumeroHabitacion" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

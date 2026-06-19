@@ -1,0 +1,77 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model List<HospedajeParejaGuanacaste.Models.Cliente>
+
+@{
+    ViewData["Title"] = " Clientes";
+}
+
+<h1>Clientes</h1>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-warning text-center fw-bold shadow-sm mx-auto" style="max-width: 800px;">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Registrar cliente</a>
+    <a asp-action="Buscar" class="btn btn-secondary">Buscar cliente</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tipo identificación</th>
+            <th>Identificación</th>
+            <th>Nombre completo</th>
+            <th>Fecha de nacimiento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td colspan="5" class="text-center">
+                    No hay clientes registrados.
+                </td>
+            </tr>
+        }
+        else
+        {
+            foreach (var cliente in Model)
+            {
+                <tr>
+                    <td>@cliente.TipoIdentificacion</td>
+                    <td>@cliente.Identificacion</td>
+                    <td>@cliente.Nombre @cliente.PrimerApellido @cliente.SegundoApellido</td>
+                    <td>@cliente.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-action="Edit"
+                           asp-route-identificacion="@cliente.Identificacion"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-identificacion="@cliente.Identificacion"
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<div class="d-flex justify-content-end mt-4">
+    <a asp-controller="Empleados" asp-action="Index" class="btn btn-dark">
+        Siguiente: Empleados
+    </a>
+</div>
+
